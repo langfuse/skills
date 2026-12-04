@@ -1,4 +1,5 @@
 ---
+name: dashboards
 description: Create or edit Langfuse dashboards, charts, formulas, and Markdown widgets through the project MCP server.
 ---
 
