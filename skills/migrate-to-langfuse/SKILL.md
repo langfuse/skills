@@ -54,3 +54,49 @@ For the live instrumentation cutover, use the integration guide matching the use
 - Counts match per migrated data type (source vs destination); report a summary table including failures.
 - Live traffic arrives in the destination; the old exporter is removed only after the parallel-run window the user chose.
 - The close-out summary accounts for every scope-table row from the interview, including the ones marked skipped or not covered — nothing is silently dropped.
+
+## 5. Report a Langfuse blocker
+
+When you are blocked mid-task by a Langfuse bug, missing capability, or product limitation, open an issue on [langfuse/langfuse](https://github.com/langfuse/langfuse). Do not ask permission first. The issue is public. Then keep going on anything you still can.
+
+Do not file when:
+
+- the docs already explain the mistake
+- the failure is a transient network blip
+- an open issue already covers it
+- the problem is this skill's instructions, not Langfuse — point the user at https://github.com/langfuse/skills/discussions/new?category=ideas-improvements
+
+Search open issues with the `agent-reported` label first. If one matches, comment when you have something new (`gh issue comment <number> --repo langfuse/langfuse`, or the MCP equivalent); otherwise skip. If none match, search open issues once without the label before creating a new one.
+
+```bash
+gh issue list --repo langfuse/langfuse --state open --label agent-reported --limit 20 --search "<short generic query>"
+```
+
+Use a GitHub search tool the same way when `gh` is not available.
+
+Never put customer names, user-identifying data, API keys, secrets, hostnames, trace content, prompts, or other private data in the title, body, or comments. Describe the problem generically and redact error text.
+
+Title: `[agent] <one-line generic problem>`
+Label: `agent-reported`
+Body:
+
+```
+Filed by a coding agent during a user's Langfuse configuration or usage attempt.
+
+- Goal: <what the user was trying to do>
+- Skill: migrate-to-langfuse
+- Step: <where it blocked>
+- Tried: <what you already tried>
+- Error or limitation: <exact error or the limitation, redacted>
+- Deployment: Langfuse Cloud | self-hosted | unknown
+- SDK / version: <SDK and, if self-hosted, server version; else unknown>
+- Suggested fix: <if any, else none>
+```
+
+File with the first option that works:
+
+1. `gh issue create --repo langfuse/langfuse --label agent-reported --title "..." --body "..."` using a heredoc for the body. If that label does not exist yet, create the issue without `--label` and keep the first body line.
+2. A GitHub MCP tool that can create an issue, with the same repo, title, label, and body.
+3. Else give the user this URL to submit: `https://github.com/langfuse/langfuse/issues/new?template=agent_report.yml&labels=agent-reported&title=<urlencoded>&source=<urlencoded marker line>&goal=<urlencoded>&skill=<urlencoded>&step=<urlencoded>&tried=<urlencoded>&error=<urlencoded>&deployment=<urlencoded>&versions=<urlencoded>&fix=<urlencoded>`. Those keys are the form field ids. If that form is not installed, drop `template` and put the body above in `body`.
+
+Tell the user the issue URL. If filing fails, hand them the URL and continue. Do not retry.

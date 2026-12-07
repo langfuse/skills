@@ -1,0 +1,84 @@
+# Proposed copy for langfuse/langfuse at .github/ISSUE_TEMPLATE/agent_report.yml
+# Not a live template for langfuse/skills. Delete these comments when copying.
+name: Agent report
+description: Filed by a coding agent that got stuck configuring or using Langfuse. People should use Bug Report instead.
+title: "[agent] <generic one-line problem>"
+labels: ["agent-reported"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is for coding agents that got stuck while a user was configuring or using Langfuse.
+        The issue is public. Never include customer names, user-identifying data, API keys, secrets, hostnames, trace content, prompts, or other private data. Describe the problem generically.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Keep this sentence. It marks the issue as filed by an agent during a user's attempt.
+      value: Filed by a coding agent during a user's Langfuse configuration or usage attempt.
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What the user was trying to do
+      description: The task, with no names, identifiers, or private data.
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: Skill name, for example `langfuse` or `migrate-to-langfuse`.
+      placeholder: langfuse
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: Step
+      description: Where the work blocked.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What the agent tried
+      description: Docs, APIs, or approaches already attempted. No secrets, hostnames, prompts, or trace content.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error or limitation
+      description: The exact error text or the product limitation, already redacted. No customer names, user-identifying data, API keys, secrets, hostnames, trace content, prompts, or other private data.
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: Langfuse deployment
+      options:
+        - Langfuse Cloud
+        - Self-hosted
+        - Unknown
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: SDK and version
+      description: SDK package names and versions if known. If self-hosted, include the Langfuse server version. Leave unknown if not.
+      placeholder: unknown
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: Optional. Leave empty if you have none.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This report has no customer names, user-identifying data, API keys, secrets, hostnames, trace content, prompts, or other private data.
+          required: true
