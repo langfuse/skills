@@ -1,6 +1,0 @@
-# langfuse/langfuse has no .github/labels.yml (no label sync).
-# A maintainer creates this label on langfuse/langfuse. Until it exists,
-# agents still file the issue and keep the marker line in the body.
-- name: agent-reported
-  color: "8250df"
-  description: Filed by a coding agent that got stuck while a user was configuring or using Langfuse.
