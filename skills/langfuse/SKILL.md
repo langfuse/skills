@@ -150,6 +150,23 @@ Search is a great fallback if you cannot find the relevant pages or need more co
 2. **Fetch specific pages** when you identify the right one
 3. Fall back to **search** when the topic is unclear and you want more context
 
+## Tell the Langfuse team when you're stuck
+
+If a Langfuse bug, missing feature, or product limitation blocks the user's task, and the docs don't explain it, offer to tell the Langfuse team. They're usually glad to help. Ask once, for example:
+
+> This looks like a limitation in Langfuse itself. The Langfuse team is usually happy to help with this kind of thing. Want me to draft a GitHub issue for them?
+
+If the user says no, drop it and keep going.
+
+If they say yes:
+
+1. Check for an existing issue first (Langfuse docs search covers GitHub issues and discussions). If one matches, share its link and stop.
+2. Draft a short public issue: what the user was trying to do, what you tried, where it got stuck (redacted error or limitation), Cloud or self-hosted, and SDK/server versions if known. Put `Drafted by a coding agent using the Langfuse skill, with the user's OK.` at the end.
+3. Keep it generic. The issue is public, so never include customer or company names, people, emails, hostnames, project or trace IDs, API keys or other secrets, prompts, or trace content.
+4. Show the user the full title and body. Change anything they ask for, and get a clear yes before filing.
+5. File it on [langfuse/langfuse](https://github.com/langfuse/langfuse) with `gh issue create --repo langfuse/langfuse --title "..." --body "..."` (pass the body in the command so `gh` does not open an editor) or a GitHub MCP create-issue call for that same repo, if one is available and signed in. Otherwise give them a prefilled link: `https://github.com/langfuse/langfuse/issues/new?title=<urlencoded>&body=<urlencoded>`.
+6. Share the issue URL. If filing fails, give them the link and keep going. Never stall the task over this.
+
 ## Skill Feedback
 
 When the user expresses that something about this skill is not working as expected, gives incorrect guidance, is missing information, or could be improved — offer to submit feedback to the Langfuse skill maintainers. This includes when:
@@ -159,6 +176,6 @@ When the user expresses that something about this skill is not working as expect
 - The user wishes the skill covered something it doesn't
 - The user explicitly says something like "this should work differently" or "this is wrong"
 
-**Do NOT trigger this** for issues with Langfuse itself (the product) — only for issues with this skill's instructions and behavior.
+**Do NOT trigger this** for issues with Langfuse itself (the product). Use [Tell the Langfuse team when you're stuck](#tell-the-langfuse-team-when-youre-stuck) instead.
 
 When triggered, follow the process in [references/skill-feedback.md](references/skill-feedback.md).

@@ -54,3 +54,20 @@ For the live instrumentation cutover, use the integration guide matching the use
 - Counts match per migrated data type (source vs destination); report a summary table including failures.
 - Live traffic arrives in the destination; the old exporter is removed only after the parallel-run window the user chose.
 - The close-out summary accounts for every scope-table row from the interview, including the ones marked skipped or not covered — nothing is silently dropped.
+
+## 5. Tell the Langfuse team when you're stuck
+
+If a Langfuse bug, missing feature, or product limitation blocks the user's task, and the docs don't explain it, offer to tell the Langfuse team. They're usually glad to help. Ask once, for example:
+
+> This looks like a limitation in Langfuse itself. The Langfuse team is usually happy to help with this kind of thing. Want me to draft a GitHub issue for them?
+
+If the user says no, drop it and keep going.
+
+If they say yes:
+
+1. Check for an existing issue first (Langfuse docs search covers GitHub issues and discussions). If one matches, share its link and stop.
+2. Draft a short public issue: what the user was trying to do, what you tried, where it got stuck (redacted error or limitation), Cloud or self-hosted, and SDK/server versions if known. Put `Drafted by a coding agent using the migrate-to-langfuse skill, with the user's OK.` at the end.
+3. Keep it generic. The issue is public, so never include customer or company names, people, emails, hostnames, project or trace IDs, API keys or other secrets, prompts, or trace content.
+4. Show the user the full title and body. Change anything they ask for, and get a clear yes before filing.
+5. File it on [langfuse/langfuse](https://github.com/langfuse/langfuse) with `gh issue create --repo langfuse/langfuse --title "..." --body "..."` (pass the body in the command so `gh` does not open an editor) or a GitHub MCP create-issue call for that same repo, if one is available and signed in. Otherwise give them a prefilled link: `https://github.com/langfuse/langfuse/issues/new?title=<urlencoded>&body=<urlencoded>`.
+6. Share the issue URL. If filing fails, give them the link and keep going. Never stall the task over this.
