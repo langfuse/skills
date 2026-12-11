@@ -16,7 +16,7 @@ Use Topics to find what to evaluate, then an evaluator to measure it (`setting-u
 
 ## Interface
 
-Read Topics data with the CLI's `unstable-topic*` resources or the project MCP server's Topics tools; discover the schema first. Creating maps and editing facets happens in the UI: give the user the link and the values, then verify by reading the result back.
+Topics works per trace today: every summary, topic and assignment refers to one trace. Read Topics data with the CLI's `unstable-topic*` resources or the project MCP server's Topics tools; discover the schema first. Creating maps and editing facets happens in the UI: give the user the link and the values, then verify by reading the result back.
 
 ## Workflows
 
