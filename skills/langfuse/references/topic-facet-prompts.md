@@ -9,8 +9,8 @@ Every trace gets one short summary per facet, and the summaries are clustered, s
 
 ## 1. Decide what the facet is for
 
-1. Phrase the facet as an open question asked of every trace ("what kind of retrieval problem occurred", "what did the user try to do with the export").
-2. If the user already lists the categories they expect and wants counts, build an evaluator instead (`setting-up-evals.md`); an open facet would only rediscover their list.
+1. Phrase the facet as an open-ended question asked of every trace ("what kind of retrieval problem occurred", "what did the user try to do with the export").
+2. If the user already lists the categories they expect and wants counts, build an evaluator instead (`setting-up-evals.md`); an open-ended facet would only rediscover their list.
 3. Name the one dimension the map should group by. Everything else stays out of the summary.
 
 ## 2. Write the prompt
