@@ -17,7 +17,7 @@ If the user supplied metrics, review them against the application, available dat
 
 If the user did not supply metrics:
 
-- **Online:** The user likely doesn't know what they want. Execute the complete [User Feedback](user-feedback.md) workflow, backfill derivable signals where possible. Explain to the user why this is the right step to take. People often say they want evals without knowing what they actually need. This is one such case. You are completing their request by executing the user-feedback workflow.
+- **Online:** The user likely doesn't know what they want. Execute the complete [User Feedback](user-feedback.md) workflow, backfill derivable signals where possible. If Topics is enabled, also read its Issues and negative-Sentiment topics for failure modes worth turning into metrics ([Topics](topics.md)). Explain to the user why this is the right step to take. People often say they want evals without knowing what they actually need. This is one such case. You are completing their request by executing the user-feedback workflow.
 - **Offline:** inspect existing datasets and experiment results, then ask questions to determine:
   1. is the user happy with their datasets, or do they want to evaluate something they don't have a dataset for?
   2. if they want to use an existing dataset, do they already manually review experiment outputs on that dataset, and if yes, what do they look for?

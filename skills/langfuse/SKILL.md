@@ -45,6 +45,8 @@ Follow these principles for ALL Langfuse work:
 - preparing a Langfuse project for the v4 platform migration: references/v4-project-migration.md
 - calibrating a new or existing LLM-as-a-Judge against labeled examples, iterating on its prompt, and deploying the approved judge: references/judge-calibration.md
 - systematic error analysis when requested directly or eval setup still lacks concrete failure modes after agent-led trace inspection: references/error-analysis.md
+- exploring or troubleshooting Langfuse Topics maps to find what users do with an application and where it breaks: references/topics.md
+- writing or improving a custom Topics facet prompt: references/topic-facet-prompts.md
 - setting up CI/CD experiment gates with `langfuse/experiment-action`: references/ci-cd.md
 - optimizing the cost of an LLM application or AI agent: references/cost-optimization.md
 - submitting feedback about this skill: references/skill-feedback.md
