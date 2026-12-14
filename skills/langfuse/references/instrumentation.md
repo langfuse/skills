@@ -41,14 +41,18 @@ Docs: https://langfuse.com/docs/tracing
 
 **Beyond the baseline**, add context relevant to the app. Infer from code where possible; only ask when it's not obvious (e.g. how they judge a good vs. bad response, what they'd filter a dashboard by, which user segments they'd compare). These are not baseline — add only what fits.
 
-| If code shows...                                     | Add                 | Why                                                                             |
-| ---------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------- |
-| Conversation history, chat endpoints, message arrays | `session_id`        | Groups conversations — [docs](https://langfuse.com/docs/tracing-features/sessions) |
-| User authentication, `user_id` variables             | `user_id`           | User filtering and cost attribution — [docs](https://langfuse.com/docs/tracing-features/users) |
-| Multiple distinct endpoints/features                 | `feature` tag       | Per-feature analytics — [docs](https://langfuse.com/docs/tracing-features/tags) |
-| Customer/tenant identifiers                          | `customer_tier` tag | Cost/quality breakdown by segment — [docs](https://langfuse.com/docs/tracing-features/tags) |
+| If code shows...                                     | Add                                 | Why |
+| ---------------------------------------------------- | ----------------------------------- | -------------------- |
+| Conversation history, chat endpoints, message arrays | `session_id`                        | Groups conversations — [docs](https://langfuse.com/docs/observability/features/sessions) |
+| User authentication, `user_id` variables             | `user_id`                           | User filtering and cost attribution — [docs](https://langfuse.com/docs/observability/features/users) |
+| Multiple distinct endpoints/features                 | `feature` metadata                  | Per-feature filtering and comparison — [metadata](https://langfuse.com/docs/observability/features/metadata) |
+| Customer/tenant identifiers                          | `tenant` / `customer_tier` metadata | Cost/quality comparison by segment — [metadata](https://langfuse.com/docs/observability/features/metadata) |
 | Feedback collection, ratings                         | Feedback score      | Quality filtering and trends — [docs](https://langfuse.com/docs/scores/overview) |
 | Image/audio/file input or output (e.g. image generation, vision) | Media in observation input/output | Renders media in the UI; base64 data URIs and external URLs are handled automatically, wrap raw bytes/files in `LangfuseMedia`. Follow the [multi-modality docs](https://langfuse.com/docs/observability/features/multi-modality) to implement |
+
+Chart a few distinct values of these metadata keys as one filtered series each, with optional formulas. Group by isn't available yet (planned) — [dashboards](https://langfuse.com/docs/metrics/features/custom-dashboards#fields-without-a-breakdown).
+
+Tags are fine for a small set of labels used for filtering — [docs](https://langfuse.com/docs/observability/features/tags).
 
 ### 3. Run and Self-Audit the Traces (required)
 
@@ -76,7 +80,7 @@ Point them to the relevant views:
 
 - Traces view: individual requests
 - Sessions view: grouped conversations (if `session_id` added)
-- Dashboard: filtered views using tags
+- Dashboard: charts filtered by metadata, users and scores
 - Scores: filter by quality metrics
 
 This helps them understand what they're getting, spot what's missing, and ask better questions about what to add next.
@@ -92,7 +96,7 @@ Why: This groups messages from the same conversation together.
 You'll be able to see full conversation flows in the Sessions view,
 making it much easier to debug multi-turn interactions.
 
-Learn more: https://langfuse.com/docs/tracing-features/sessions"
+Learn more: https://langfuse.com/docs/observability/features/sessions"
 ```
 
 ## Multi-agent systems (subagent dispatch)
