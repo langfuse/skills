@@ -60,7 +60,7 @@ Instrumentation isn't done when the code compiles. This is a loop you own as the
 
 **a.** Execute the instrumented path end-to-end so a trace is actually sent.
 
-**b.** Fetch the trace(s) you just created from Langfuse. Any method works (the Langfuse CLI, REST API, SDK, MCP); the CLI is usually simplest — see [references/cli.md](references/cli.md).
+**b.** Fetch the trace(s) you just created from Langfuse. Any method works (MCP, the Langfuse CLI, REST API, SDK); without a connected MCP server the CLI is usually simplest — see [references/cli.md](references/cli.md).
 
 **c.** Audit the trace against the best-practices page. **Always fetch it fresh — never audit from memory, this cannot be skipped** (the guidance changes over time):
 
