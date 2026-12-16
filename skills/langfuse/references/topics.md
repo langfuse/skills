@@ -16,7 +16,7 @@ Use Topics to find what to evaluate, then an evaluator to measure it ([setting-u
 
 ## Interface
 
-Topics works per trace today: every summary, topic and assignment refers to one trace. Read Topics data with the project MCP server's Topics tools or the CLI's `unstable-topic*` resources; discover tool and CLI schemas first. Creating, updating and testing custom facets uses the project MCP server's Topics tools ([topic-facet-prompts.md](topic-facet-prompts.md)). Creating or editing maps happens in the UI (`<LANGFUSE_BASE_URL>/project/<projectId>/topics`): give the user the link and the values, then verify by reading the result back.
+Topics works per trace today: every summary, topic and assignment refers to one trace. Read Topics data with the project MCP server's Topics tools (`listTopicMaps`, `listTopicFacets`, `listTopics`, `listTopicSummaries`, `listTopicAssignments`) or the CLI's `unstable-topic*` resources; discover tool and CLI schemas first. Creating or editing maps — and creating, updating or testing custom facets ([topic-facet-prompts.md](topic-facet-prompts.md)) unless the connected deployment exposes MCP write/test tools — happens in the UI (`<LANGFUSE_BASE_URL>/project/<projectId>/topics`): give the user the link and the values, then verify by reading the result back.
 
 ## Workflows
 
@@ -47,8 +47,8 @@ After reading traces, propose one of: a prompt change ([prompt-engineering.md](p
 |---|---|---|
 | Topics split by subject or domain on a facet about something else | facet prompt | summaries name the task's subject |
 | Many identical summaries, look-alike topics | facet prompt | how many distinct summaries there are |
-| One large "no reply" or "unknown ending" topic | trace content | rendered Topics transcript (MCP transcript tool, up to 10 `traceId`s) vs raw trace; structured or client-side replies may be missing |
-| Errors never mentioned | trace content | whether errors are recorded on the trace and visible in the rendered Topics transcript |
+| One large "no reply" or "unknown ending" topic | trace content | raw trace `GENERATION` output vs the trace's **Show topics transcript** view in the UI; structured or client-side replies may be missing |
+| Errors never mentioned | trace content | whether errors are recorded on the trace and shown in its **Show topics transcript** view |
 | Most traces unassigned | expected on facets about rare events; otherwise clustering | per-facet status counts returned with the topics list: not applicable (expected), outlier (clustering), awaiting map (too new or too few summaries) |
 | No summaries | setup | docs: Paused processing and the `GENERATION` input/output requirement; else check the map `filter` (e.g. environment name) and the empty or too-large input counts |
 
