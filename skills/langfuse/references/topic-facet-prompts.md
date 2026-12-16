@@ -9,7 +9,7 @@ Every trace gets one short summary per facet, and the summaries are clustered, s
 
 ## Interface
 
-Read facets with the CLI (`unstable-topic-facets`; pass `--active=false` for facets not yet on a live map) or the project MCP server's `listTopicFacets` tool. Creating, updating and testing custom facets happen in the UI facet editor and its test panel (`<LANGFUSE_BASE_URL>/project/<projectId>/topics`) unless the connected deployment's MCP server exposes write/test tools — discover available MCP tools and schemas first.
+Read facets (current prompt and version — do not ask the user to paste them) with the CLI (`unstable-topic-facets`; pass `--active=false` for facets not yet on a live map) or the project MCP server's `listTopicFacets` tool. Creating, updating and testing custom facets happen in the UI facet editor and its test panel (`<LANGFUSE_BASE_URL>/project/<projectId>/topics`) unless the connected deployment's MCP server exposes write/test tools — discover available MCP tools and schemas first.
 
 ## 1. Decide what the facet is for
 
@@ -40,8 +40,7 @@ Read facets with the CLI (`unstable-topic-facets`; pass `--active=false` for fac
 
 Follow [prompt-engineering.md](prompt-engineering.md), with these differences:
 - Skip role/persona preambles and outer XML wrappers from `prompt-engineering.md`: the facet prompt is injected inside Langfuse's shared system prompt alongside the map's other active facets.
-- Read the facet's current prompt and version with CLI `unstable-topic-facets` or MCP `listTopicFacets` (pass `active=false` if the facet is not on a live map yet); do not ask the user to paste it.
 - Fix a failure class by changing the order of checks or the summary shape before adding a rule; a rule per observed miss rarely changes the output.
 - Re-run the same traces for every version, and doubtful ones twice: the same prompt can flip borderline answers between identical runs on small models, so use the test set to catch clear shape or dimension errors and stop rewording once gains sit within noise.
-- Show the user each proposed change and the before/after table, and get explicit approval before having them save in the UI (or calling an MCP write tool if exposed).
-- A new facet can be backfilled onto recent traces when added to a live map; a new version of an existing facet applies only to traces arriving afterwards. Once enough have arrived, read back summaries (check each row's `facetVersion` and ignore earlier versions) and their topics yourself; older-version summaries say nothing about the change. Because all active facets share one summary call, also spot-check that other facets on the map did not regress. Topics grouped by subject point to rule 2.6, a large share of `not_applicable` where findings were expected to rule 2.7. Generic topics mean the prompt is too vague about its dimension; near-identical summaries mean its shape leaves too little room to vary.
+- Show the user each proposed change and the before/after table, and get explicit approval before having them save in the UI (or calling an MCP write tool if exposed). When editing an existing facet, tell them up front that saving creates a new version applying only to new traces, restarting that facet's topics so earlier topics and sizes stop being comparable.
+- A new facet can be backfilled onto recent traces when added to a live map. Once enough new-version summaries have arrived, read them back (check each row's `facetVersion` and ignore earlier versions) and inspect the resulting topics yourself. Because all active facets share one summary call, also spot-check that other facets on the map did not regress. Topics grouped by subject point to rule 2.6, a large share of `not_applicable` where findings were expected to rule 2.7. Generic topics mean the prompt is too vague about its dimension; near-identical summaries mean its shape leaves too little room to vary.
