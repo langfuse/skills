@@ -37,7 +37,8 @@ Do not default to an LLM-as-a-judge. When methods have significant trade-offs an
 
 For evaluator functionality, use the unstable API endpoints.
 
-- Before creating an evaluator, fetch the observations matched by its target filter and confirm that they are correct and will not be scored twice.
+- Choose the [evaluation scope](https://langfuse.com/docs/evaluation/core-concepts#evaluation-targets) per metric: a trace when the judgement needs the whole agent run, an observation when it concerns a single step.
+- Before creating an evaluator, fetch the observations or traces matched by its target filter and confirm that they are correct and will not be scored twice.
 - Name the score after what is measured (`refusal`), not the evaluator (`refusal judge`).
 - If the project has a clear existing naming convention, follow it when creating a new evaluator and score. Consider naming best practices, but prioritize the existing project convention.
 - If an LLM-as-a-judge is the best fit, calibrate it on real examples before treating it as ready.
