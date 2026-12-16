@@ -26,7 +26,7 @@ This skill helps you use Langfuse effectively across all common workflows: instr
 Follow these principles for ALL Langfuse work:
 
 1. **Documentation First**: NEVER implement based on memory. Always fetch current docs before writing code (Langfuse updates frequently) See the section below on how to access documentation.
-2. **MCP or CLI for Data Access**: When querying/modifying Langfuse data, use the tools of the Langfuse project MCP server. If it is not connected, offer to set it up and use `@langfuse/cli` in the meantime. A use-case reference may specify a different interface. See the section below on data access.
+2. **MCP or CLI for Data Access**: When querying/modifying Langfuse data, use the tools of the Langfuse project MCP server. If it is not connected, offer to set it up. Use `@langfuse/cli` only if the MCP server can't be connected. A use-case reference may specify a different interface. See the section below on data access.
 3. **Best Practices by Use Case**: Read the relevant reference below use-case-specific guidelines before asking the user for more details or implementing.
 4. **Use latest Langfuse versions**: Unless the user specified otherwise or there's a good reason, always use the latest version of Langfuse SDKs/APIs. Even if you're only creating a plan for another agent to execute, be explicit about the exact version to use.
 5. **If you guide the user through UI** and are unsure about a label or location, inspect the user’s screenshots or ask to see the relevant screen. Do not assume UI labels have the exact same names as API, SDK, or CLI fields.
@@ -54,9 +54,9 @@ Follow these principles for ALL Langfuse work:
 
 ### Via MCP
 
-Discover the server's tools and input schemas at the start of the task rather than assuming a fixed tool list. Before using it, confirm it targets the same Langfuse host and project as the task's `LANGFUSE_BASE_URL` and `LANGFUSE_PUBLIC_KEY`; if it does not, or you cannot tell, use the CLI or ask the user. Fall back to the CLI for an operation the MCP server does not offer.
+Discover the server's tools and input schemas at the start of the task rather than assuming a fixed tool list. Fall back to the CLI for an operation the MCP server does not offer.
 
-If the server is not connected and your client supports MCP, offer once to set it up, and continue with the CLI until the user has connected it. The server is at `https://cloud.langfuse.com/api/public/mcp`, with Basic auth using the public and secret key. Swap `cloud` for `us.cloud`, `jp.cloud` or `hipaa.cloud` for the other regions, or use the self-hosted address with `/api/public/mcp`. Setup snippets are at https://mcp.reference.langfuse.com.
+If the server is not connected and your client supports MCP, offer once to set it up. The server is at `https://cloud.langfuse.com/api/public/mcp`, with Basic auth using the public and secret key. Swap `cloud` for `us.cloud`, `jp.cloud` or `hipaa.cloud` for the other regions, or use the self-hosted address with `/api/public/mcp`. Setup snippets are at https://mcp.reference.langfuse.com.
 
 ### Via CLI
 
@@ -90,7 +90,7 @@ export LANGFUSE_SECRET_KEY=sk-lf-...
 export LANGFUSE_BASE_URL=https://cloud.langfuse.com # example for EU cloud. For US cloud it's us.cloud.langfuse.com, and can also be a self-hosted URL. The server must always be specified in order to access Langfuse.
 ```
 If `LANGFUSE_BASE_URL` is used instead of `LANGFUSE_HOST`, run `export LANGFUSE_HOST="$LANGFUSE_BASE_URL"`.
-If not set, ask the user to set them in their shell or a `.env` file. Keys are found in the Langfuse project under Settings -> API Keys; the user should create a project API key pair there. If they do not have a Langfuse account yet, share that they can create one for free at `https://langfuse.com/cloud`. Do not ask them to paste keys into chat for security reasons.
+If not set, ask the user to set them in their shell or a `.env` file. Keys are found in the Langfuse project under Settings -> API Keys; the user should create a project API key pair there. For the MCP server, prefer an organization-level API key (Organization Settings -> API Keys), which gives access to data from multiple projects within the organization. If they do not have a Langfuse account yet, share that they can create one for free at `https://langfuse.com/cloud`. Do not ask them to paste keys into chat for security reasons.
 
 #### Detailed CLI Reference
 
