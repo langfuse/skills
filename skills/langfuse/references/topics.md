@@ -16,14 +16,14 @@ Use Topics to find what to evaluate, then an evaluator to measure it ([setting-u
 
 ## Interface
 
-Topics works per trace today: every summary, topic and assignment refers to one trace. Read Topics data with the project MCP server's Topics tools (`listTopicMaps`, `listTopicFacets`, `listTopics`, `listTopicSummaries`, `listTopicAssignments`) or the CLI's `unstable-topic*` resources; discover tool and CLI schemas first. Creating or editing maps — and creating, updating or testing custom facets ([topic-facet-prompts.md](topic-facet-prompts.md)) unless the connected deployment exposes MCP write/test tools — happens in the UI (`<LANGFUSE_BASE_URL>/project/<projectId>/topics`): give the user the link and the values, then verify by reading the result back.
+Topics works per trace today: every summary, topic and assignment refers to one trace. Discover the connected project MCP server's Topics tools first (`list*`/`get*`, `previewTopicMap`, `createTopicMap`, `updateTopicMap`, `refreshTopicMap`, `deleteTopicMap`, plus facet tools in [topic-facet-prompts.md](topic-facet-prompts.md)); the CLI's `unstable-topic*` resources cover reads (and management once the CLI catches up to the server's OpenAPI spec; `testTopicFacet` is MCP-only). When write or test tools are unavailable on a deployment, have the user make the change in the UI (`<LANGFUSE_BASE_URL>/project/<projectId>/topics`) and verify by reading the result back.
 
 ## Workflows
 
 ### 1. Check setup
-1. List maps. None means Topics is not set up: walk the user through the docs' setup. A 404 on the list call means the deployment predates the Topics API.
-2. Read each map's `filter`. A filter on environment alone often pulls in helper calls such as title generation, which then dominate the map; propose a `traceName` filter.
-3. The daily update skips a live map with fewer than 100 applicable summaries per facet. For fewer traces or a fixed window, have the user choose **Refresh map** or create a snapshot (snapshot minimums are in the docs).
+1. List maps. None means Topics is not set up: walk the user through the docs' setup (detail/management calls also return `409` with setup guidance if models are not configured). A 404 on the list call means the deployment predates the Topics API.
+2. Read each map's `filter` — or test a candidate filter with `previewTopicMap` (no model calls) to check estimated counts and summary coverage before creating a map. A filter on environment alone often pulls in helper calls such as title generation, which then dominate the map; propose a `traceName` filter.
+3. The daily update skips a live map with fewer than 100 applicable summaries per facet. For fewer traces or a fixed window, run `refreshTopicMap` (or **Refresh map** in the UI) and poll `getTopicMap` with `refreshRequestId` to confirm each `runId` became the serving `facets[].clusteringRunId`, or create a snapshot (`createTopicMap` `kind: "snapshot"`; snapshot minimums are in the docs). Confirm with the user before paid actions (live maps, snapshots with `summarize`, refreshes); creating a live map does not backfill historical traces, and `updateTopicMap` replaces supplied lists wholesale (`getTopicMap` first to preserve existing `facetIds` and pass `ifRevision`).
 
 ### 2. Read a map
 1. Scope topic, summary and assignment calls to one `mapId` (unscoped calls aggregate all live maps and omit snapshots). On the facet that matches the question, start from the largest topics and from topics on Issues or negative Sentiment.
