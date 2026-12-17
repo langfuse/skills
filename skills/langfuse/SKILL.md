@@ -56,7 +56,7 @@ Follow these principles for ALL Langfuse work:
 
 Discover the server's tools and input schemas at the start of the task rather than assuming a fixed tool list. An organization-level key reaches several projects, so select the project the task concerns before reading or writing. Fall back to the CLI for an operation the MCP server does not offer.
 
-If the server is not connected and your client supports MCP, offer once to set it up. The server is at `https://cloud.langfuse.com/api/public/mcp`, with Basic auth using the public and secret key. Swap `cloud` for `us.cloud`, `jp.cloud` or `hipaa.cloud` for the other regions, or use the self-hosted address with `/api/public/mcp`. Setup snippets are at https://mcp.reference.langfuse.com.
+If the server is not connected and your client supports MCP, offer once to set it up. The server is at `https://cloud.langfuse.com/api/public/mcp`. Swap `cloud` for [other regions](https://langfuse.com/security/data-regions), or use the self-hosted address with `/api/public/mcp`. Setup snippets are at https://mcp.reference.langfuse.com.
 
 ### Via CLI
 
