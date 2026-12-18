@@ -14,7 +14,7 @@ Discover the connected project MCP server's Topics tools and schemas first to re
 ## 1. Decide what the facet is for
 
 1. Phrase the facet as an open-ended question asked of every trace ("what kind of retrieval problem occurred", "what did the user try to do with the export").
-2. If the user already lists the categories they expect and wants counts, build an evaluator instead ([setting-up-evals.md](setting-up-evals.md)); an open-ended facet would only rediscover their list. Keep the default output, a summary without labels. Add labels only when the user asks for fixed buckets to explore instead of count ([Choose the output](https://langfuse.com/docs/observability/features/topics#custom-facets)): their names and descriptions are appended to the prompt automatically, so give only the order for deciding the label and keep it out of the summary.
+2. If the user already lists the categories they expect and wants counts, build an evaluator instead ([setting-up-evals.md](setting-up-evals.md)); an open-ended facet would only rediscover their list. Keep the default output, **A summary**. Choose **A summary and a label** only when the user asks for fixed buckets to explore instead of count ([Choose the output](https://langfuse.com/docs/observability/features/topics#custom-facets)): label names and descriptions are appended to the prompt automatically, so give only the order for deciding the label and keep it out of the summary.
 3. Name the one dimension the map should group by. Everything else stays out of the summary. Confirm the question and the dimension with the user before drafting.
 
 ## 2. Write the prompt
