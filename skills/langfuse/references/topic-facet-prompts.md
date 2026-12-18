@@ -15,7 +15,7 @@ Discover the connected project MCP server's Topics tools and schemas first to re
 
 1. Phrase the facet as an open-ended question asked of every trace ("what kind of retrieval problem occurred", "what did the user try to do with the export").
 2. If the user already lists the categories they expect and wants counts, build an evaluator instead ([setting-up-evals.md](setting-up-evals.md)); an open-ended facet would only rediscover their list. Keep the default output, **A summary**. Choose **A summary and a label** only when the user asks for fixed buckets to explore instead of count ([Choose the output](https://langfuse.com/docs/observability/features/topics#custom-facets)): label names and descriptions are appended to the prompt automatically, so give only the order for deciding the label and keep it out of the summary.
-3. Name the one dimension the map should group by. Everything else stays out of the summary. Confirm the question and the dimension with the user before drafting.
+3. Keep it to one question. Everything else stays out of the summary. From a short request, neither guess nor interview. Look at a few matching traces, then tell the user in one message which question you think the facet should answer about each trace, with two or three example traces and the summary each would get, and ask what is off. Ask a separate question only if the goal itself is unclear.
 
 ## 2. Write the prompt
 
@@ -27,7 +27,7 @@ Discover the connected project MCP server's Topics tools and schemas first to re
 6. **Keep out the task's subject unless the facet's job is specifically to discover or describe the subject.** In all other cases, avoid subject/domain terms and forbid them explicitly ("Never name the task's subject or domain"): the shared instructions keep subject terms by default, and subject words dominate embeddings so the map groups by subject instead.
 7. **Define `Status:` explicitly.** For facets about events that occur only on some runs, end the order of checks with `not_applicable` (the default when in doubt; for failure facets, say that recovered or harmless problems are not findings). For facets that apply to every run, forbid `not_applicable` (as built-in Intent and Outcome do). Add one `Status:` line stating when `not_applicable` and `insufficient_input` apply.
 8. **Examples get copied.** Use a few, vary their content, show the shape, and make each follow the order of checks.
-9. **Keep the prompt concise** (up to 10,000 characters; name up to 100, description up to 500). Cut examples before cutting the order of checks. Name the facet after its dimension ("Handoff reason"), not a variant of another facet; the name cannot be changed later.
+9. **Keep the prompt concise** (up to 10,000 characters; name up to 100, description up to 500). Cut examples before cutting the order of checks. Name the facet after what it asks about ("Handoff reason"), not a variant of another facet; the name cannot be changed later.
 
 ## 3. Test before creating or updating
 
