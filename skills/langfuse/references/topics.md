@@ -9,9 +9,6 @@ Fetch the [Topics docs](https://langfuse.com/docs/observability/features/topics)
 
 ## Topics or evals?
 
-- **Topics** answers "what is happening that we haven't thought to check?". Nothing is defined up front; topics are discovered from the data and new ones appear as traffic changes.
-- **Evals** answer "how often does X happen" or "is this output good by criterion X". The criterion comes first, and the score per trace can be compared over time, alerted on, or used as a gate.
-
 Use Topics to find what to evaluate, then an evaluator to measure it ([setting-up-evals.md](setting-up-evals.md)). Never report a topic's share of traces as a metric: some traces stay unassigned, names are written by a model, and a summary can change between runs. Counts of a known state come from evaluators.
 
 ## Interface
